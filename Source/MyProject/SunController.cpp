@@ -76,3 +76,47 @@ FString ASunController::GetFormattedTime() const
 
 	return FString::Printf(TEXT("%d:%02d %s"), Hours12, Minutes, bIsPM ? TEXT("PM") : TEXT("AM"));
 }
+void ASunController::ApplyLocationAndDateFromStrings(
+	const FString& LatStr,
+	const FString& LonStr,
+	const FString& TimeZoneStr,
+	bool bInDST,
+	const FString& YearStr,
+	const FString& MonthStr,
+	const FString& DayStr)
+{
+	if (!LatStr.TrimStartAndEnd().IsEmpty())
+	{
+		Latitude = FMath::Clamp(FCString::Atof(*LatStr), -90.0f, 90.0f);
+	}
+	if (!LonStr.TrimStartAndEnd().IsEmpty())
+	{
+		Longitude = FMath::Clamp(FCString::Atof(*LonStr), -180.0f, 180.0f);
+	}
+	if (!TimeZoneStr.TrimStartAndEnd().IsEmpty())
+	{
+		TimeZone = FMath::Clamp(FCString::Atof(*TimeZoneStr), -12.0f, 14.0f);
+	}
+
+	bIsDaylightSavingTime = bInDST;
+
+	if (!YearStr.TrimStartAndEnd().IsEmpty())
+	{
+		Year = FMath::Clamp(FCString::Atoi(*YearStr), 1900, 2100);
+	}
+	if (!MonthStr.TrimStartAndEnd().IsEmpty())
+	{
+		Month = FMath::Clamp(FCString::Atoi(*MonthStr), 1, 12);
+	}
+	if (!DayStr.TrimStartAndEnd().IsEmpty())
+	{
+		Day = FMath::Clamp(FCString::Atoi(*DayStr), 1, 31);
+	}
+
+	UpdateSunPosition();
+}
+
+FString ASunController::GetTelemetryText() const
+{
+	return FString::Printf(TEXT("Elevation: %.1f deg | Azimuth: %.1f deg"), CurrentElevation, CurrentAzimuth);
+}

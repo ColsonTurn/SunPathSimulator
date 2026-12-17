@@ -1,22 +1,45 @@
-Binaries/
-DerivedDataCache/
-Intermediate/
-Saved/
+# IDE & generated project files
 .vs/
 .vscode/
 .idea/
 *.sln
-*.slnx
 *.suo
 *.opensdf
 *.sdf
 *.VC.db
 *.VC.opendb
-*.code-workspace
-*.log
+*.xcodeproj
+*.xcworkspace
+
+# Unreal Engine generated folders
+Binaries/
+Build/
+DerivedDataCache/
+Intermediate/
+Saved/
+Platforms/*/Intermediate/
+
+# Compiled & temporary files
 *.pdb
-*.dmp
+*.obj
+*.dll
+*.lib
+*.exe
+*.target
+*.modules
+*.log
+*.tlog
 *.tmp
-*.bak
-.DS_Store
+
+# Plugin generated folders
+Plugins/*/Binaries/
+Plugins/*/Intermediate/
+
+# OS files
 Thumbs.db
+Desktop.ini
+.DS_Store
+*.slnx
+*.code-workspace
+*.dmp
+*.bak

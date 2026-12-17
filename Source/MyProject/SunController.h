@@ -56,6 +56,20 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Sun")
 	FString GetFormattedTime() const;
 
+	UFUNCTION(BlueprintCallable, Category = "Sun")
+	void ApplyLocationAndDateFromStrings(
+		const FString& LatStr,
+		const FString& LonStr,
+		const FString& TimeZoneStr,
+		bool bInDST,
+		const FString& YearStr,
+		const FString& MonthStr,
+		const FString& DayStr
+	);
+
+	UFUNCTION(BlueprintPure, Category = "Sun")
+	FString GetTelemetryText() const;
+
 protected:
 	virtual void BeginPlay() override;
 	virtual void OnConstruction(const FTransform& Transform) override;
